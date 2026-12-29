@@ -34,7 +34,11 @@ const screens = {
 };
 
 const hudLevel = document.getElementById("hud-level");
-const hudSanity = document.getElementById("hud-sanity");
+const hudTimer = document.getElementById("hud-timer");
+const hudHearths = document.getElementById("hud-hearths");
+const hudSymmetry = document.getElementById("hud-symmetry");
+const hudAirflow = document.getElementById("hud-airflow");
+const hudFloor = document.getElementById("hud-floor");
 const hudScore = document.getElementById("hud-score");
 
 const ARENA_BOUNDS = { left: 54, right: CANVAS_WIDTH - 54, top: 64, bottom: CANVAS_HEIGHT - 20 };
@@ -53,6 +57,26 @@ const LEVEL_NAMES = {
 };
 const input = { left: false, right: false, up: false, down: false };
 
+function updateHUD() {
+    const goalSeconds = LEVEL_GOALS[gameState.currentLevel] || 30;
+    const remaining = Math.max(0, Math.ceil(goalSeconds - holdTimer));
+    const optimalHearths = hearthsList.filter((h) => h.status === "OPTIMAL").length;
+    const alignedAxes = symmetryAxes.filter((a) => a.aligned).length;
+    const activeBellows = bellowsList.find((b) => b.airflowState !== "IDLE") || bellowsList.find((b) => b.selected);
+    const crackingTile = floorTiles.some((t) => t.state === "CRACKING");
+
+    if (hudLevel) hudLevel.textContent = `L${gameState.currentLevel}`;
+    if (hudTimer) hudTimer.textContent = `Time: ${remaining}s`;
+    if (hudHearths) hudHearths.textContent = `Hearths: ${optimalHearths}/${hearthsList.length}`;
+    if (hudSymmetry) hudSymmetry.textContent = `Axes: ${alignedAxes}/${symmetryAxes.length}`;
+    if (hudAirflow) hudAirflow.textContent = `Air: ${activeBellows ? activeBellows.airflowState : "IDLE"}`;
+    if (hudFloor) {
+        hudFloor.textContent = crackingTile ? "Floor: CRACKING!" : "Floor: SAFE";
+        hudFloor.style.color = crackingTile ? "#ff4d6d" : "#86efac";
+    }
+    if (hudScore) hudScore.textContent = `Score: ${gameState.score}`;
+}
+
 function syncUI(activeState) {
     Object.entries(screens).forEach(([stateKey, el]) => {
         if (!el) return;
@@ -64,9 +88,7 @@ function syncUI(activeState) {
         el.hidden = stateKey !== activeState;
     });
 
-    if (hudLevel) hudLevel.textContent = `Level: ${gameState.currentLevel}`;
-    if (hudSanity) hudSanity.textContent = `Sanity: ${Math.max(0, Math.round(gameState.sanity))}%`;
-    if (hudScore) hudScore.textContent = `Score: ${gameState.score}`;
+    updateHUD();
 }
 
 function setupUIEvents() {
@@ -236,13 +258,14 @@ function update(dt) {
 
         if (areAllHearthsInRange(hearthsList)) {
             holdTimer += dt;
-            gameState.score = Math.floor(holdTimer * 10);
-            if (hudScore) hudScore.textContent = `Score: ${gameState.score}`;
+            gameState.score += Math.round(dt * 15);
             const goalSeconds = LEVEL_GOALS[gameState.currentLevel] || 30;
             if (holdTimer >= goalSeconds) {
+                gameState.score += 250 * gameState.currentLevel;
                 setGameState(gameState.currentLevel >= MAX_LEVELS ? GAME_STATES.VICTORY : GAME_STATES.LEVEL_COMPLETED);
             }
         }
+        updateHUD();
     }
 }
 

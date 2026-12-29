@@ -42,4 +42,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 18:** Level 3 ("The Fractured Sanctum") — Cracked stained-glass, 3 bellows, 4 hearths, 45° symmetry axes, unstable floor, 60s goal
 - [x] **Phase 19:** Level 4 ("The Hollow Kaleidoscope") — 4 bellows, 4 hearths, shifting symmetry axes, 6 unstable tiles, 75s victory goal
 - [x] **Phase 20:** Horror animations & effects (smoke, moving shadows, screen shake, flickering lights, Web Audio drone + sound toggle)
-- [ ] **Phase 21–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 21:** Functional HUD (level, timer, hearths, symmetry axes, airflow, floor warnings, continuous scoring)
+- [ ] **Phase 22–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
