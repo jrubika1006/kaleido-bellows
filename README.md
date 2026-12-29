@@ -45,4 +45,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 21:** Functional HUD (level, timer, hearths, symmetry axes, airflow, floor warnings, continuous scoring)
 - [x] **Phase 22:** Complete Main Menu (Play, How to Play, Level Select, Sound, Credits) & progressive level unlocking
 - [x] **Phase 23:** Pause, Restart, Win/Lose screens, critical temperature, floor collapse, and timer expiration conditions
-- [ ] **Phase 24–25:** Final polish, optimization, and release preparation
+- [x] **Phase 24:** Testing & bug fixing across all 4 levels (syntax verified, symmetry chaos timer reset fixed)
+- [ ] **Phase 25:** Final polish, optimization, and release preparation

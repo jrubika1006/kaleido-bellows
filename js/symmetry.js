@@ -7,6 +7,7 @@ const CENTER_X = 400;
 const CENTER_Y = 290;
 
 export function createSymmetrySystem(level = 1) {
+    chaosTimer = 0;
     // Level 1 ("The Silent Rose"): 1 simple symmetry axis
     if (level === 1) {
         return [{ id: 2, targetDeg: 180, currentDeg: 270, stepDeg: 90, aligned: false }];
