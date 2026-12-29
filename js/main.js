@@ -4,7 +4,7 @@
  */
 
 import { GAME_STATES, MAX_LEVELS, gameState, setGameState, onStateChange } from "./gameState.js";
-import { renderEnvironment } from "./environment.js";
+import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
 
 const CANVAS_WIDTH = 800;
@@ -122,6 +122,9 @@ function setupUIEvents() {
 
     // Keyboard Controls (Movement + Pause Toggle)
     window.addEventListener("keydown", (e) => {
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(e.key)) {
+            e.preventDefault();
+        }
         const key = e.key.toLowerCase();
         if (key === "a" || e.key === "ArrowLeft") input.left = true;
         if (key === "d" || e.key === "ArrowRight") input.right = true;
@@ -144,6 +147,14 @@ function setupUIEvents() {
         if (key === "w" || e.key === "ArrowUp") input.up = false;
         if (key === "s" || e.key === "ArrowDown") input.down = false;
     });
+
+    // Clear held keys if window loses focus to prevent stuck movement
+    window.addEventListener("blur", () => {
+        input.left = false;
+        input.right = false;
+        input.up = false;
+        input.down = false;
+    });
 }
 
 function update(dt) {
@@ -153,7 +164,7 @@ function update(dt) {
     gameState.time += dt;
 
     if (gameState.current === GAME_STATES.PLAYING) {
-        updatePlayer(player, input, dt, ARENA_BOUNDS);
+        updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
     }
 }
 

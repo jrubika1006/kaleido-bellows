@@ -26,7 +26,7 @@ export function resetPlayer(player, x = 400, y = 440) {
     player.animTime = 0;
 }
 
-export function updatePlayer(player, input, dt, bounds) {
+export function updatePlayer(player, input, dt, bounds, obstacles = []) {
     let dx = 0;
     let dy = 0;
 
@@ -49,6 +49,20 @@ export function updatePlayer(player, input, dt, bounds) {
 
     player.x += player.vx * dt;
     player.y += player.vy * dt;
+
+    // Resolve collisions with environmental obstacles (smooth circle-circle push-out)
+    for (const obs of obstacles) {
+        const ox = player.x - obs.x;
+        const oy = player.y - obs.y;
+        const dist = Math.hypot(ox, oy);
+        const minDist = player.radius + obs.radius;
+        if (dist < minDist) {
+            const nx = dist > 0.001 ? ox / dist : 1;
+            const ny = dist > 0.001 ? oy / dist : 0;
+            player.x = obs.x + nx * minDist;
+            player.y = obs.y + ny * minDist;
+        }
+    }
 
     // Clamp to playable cathedral floor bounds
     player.x = Math.max(bounds.left + player.radius, Math.min(bounds.right - player.radius, player.x));

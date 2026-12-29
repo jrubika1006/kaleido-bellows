@@ -3,6 +3,13 @@
  * Phase 6: Stained-Glass Rose Window & Gothic Forge Environment
  */
 
+export const OBSTACLES = [
+    { type: "brazier", x: 220, y: 210, radius: 22 },
+    { type: "brazier", x: 580, y: 210, radius: 22 },
+    { type: "brazier", x: 220, y: 410, radius: 22 },
+    { type: "brazier", x: 580, y: 410, radius: 22 },
+];
+
 const EMBER_COUNT = 28;
 const embers = Array.from({ length: EMBER_COUNT }, (_, i) => ({
     x: (i * 97) % 800,
@@ -128,6 +135,30 @@ function drawEmbers(ctx, width, height, time) {
     });
 }
 
+function drawObstacles(ctx, time) {
+    const pulse = 0.5 + 0.5 * Math.sin(time * 4.5);
+    OBSTACLES.forEach((obs) => {
+        // Stone base
+        ctx.fillStyle = "#160c22";
+        ctx.strokeStyle = "#4c1d95";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(obs.x, obs.y, obs.radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Glowing forge coals inside brazier
+        const glow = ctx.createRadialGradient(obs.x, obs.y, 2, obs.x, obs.y, obs.radius * 0.85);
+        glow.addColorStop(0, `rgba(255, 158, 61, ${0.7 + pulse * 0.25})`);
+        glow.addColorStop(0.6, "rgba(184, 29, 58, 0.5)");
+        glow.addColorStop(1, "rgba(22, 12, 34, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(obs.x, obs.y, obs.radius * 0.85, 0, Math.PI * 2);
+        ctx.fill();
+    });
+}
+
 export function renderEnvironment(ctx, width, height, time) {
     // Deep void base
     ctx.fillStyle = "#07040c";
@@ -138,6 +169,9 @@ export function renderEnvironment(ctx, width, height, time) {
 
     // Cathedral arches & ancient forge hearth glow
     drawCathedralAndForge(ctx, width, height, time);
+
+    // Environmental obstacles (forge braziers)
+    drawObstacles(ctx, time);
 
     // Atmospheric drifting embers
     drawEmbers(ctx, width, height, time);
