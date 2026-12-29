@@ -4,6 +4,7 @@
  */
 
 import { GAME_STATES, MAX_LEVELS, gameState, setGameState, onStateChange } from "./gameState.js";
+import { renderEnvironment } from "./environment.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -133,30 +134,8 @@ function update(dt) {
     gameState.time += dt;
 }
 
-function renderBackground() {
-    ctx.fillStyle = "#07040c";
-    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-    const pulse = 0.5 + 0.5 * Math.sin(gameState.time * 1.4);
-    const radius = 260 + pulse * 45;
-    const grad = ctx.createRadialGradient(
-        CANVAS_WIDTH / 2,
-        CANVAS_HEIGHT / 2,
-        20,
-        CANVAS_WIDTH / 2,
-        CANVAS_HEIGHT / 2,
-        radius
-    );
-    grad.addColorStop(0, `rgba(107, 33, 168, ${0.18 + pulse * 0.08})`);
-    grad.addColorStop(0.55, `rgba(184, 29, 58, ${0.1 + pulse * 0.04})`);
-    grad.addColorStop(1, "rgba(7, 4, 12, 0)");
-
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-}
-
 function render() {
-    renderBackground();
+    renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time);
 }
 
 function gameLoop(timestamp) {

@@ -27,4 +27,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 3:** Gothic horror theme & CSS3 stained-glass rose window UI design
 - [x] **Phase 4:** HTML5 Canvas setup, `requestAnimationFrame` game loop, delta-time, and background rendering
 - [x] **Phase 5:** Centralized game state management (Main Menu, Instructions, Level Select, Playing, Paused, Level Completed, Game Over, Victory)
-- [ ] **Phase 6–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 6:** Stained-glass rose window, gothic cathedral, and ancient forge environment with atmospheric embers
+- [ ] **Phase 7–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
