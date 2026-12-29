@@ -62,8 +62,48 @@
                 <span id="hud-level" class="hud-item">Level: 1</span>
                 <span id="hud-sanity" class="hud-item">Sanity: 100%</span>
                 <span id="hud-score" class="hud-item">Score: 0</span>
-                <button id="btn-pause" class="hud-btn" type="button">Menu</button>
+                <button id="btn-pause" class="hud-btn" type="button">Pause</button>
             </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="pause-screen" class="screen" aria-label="Paused" hidden>
+            <h2>Paused</h2>
+            <nav class="menu-actions">
+                <button id="btn-resume" class="menu-btn" type="button">Resume</button>
+                <button id="btn-restart-level" class="menu-btn" type="button">Restart Level</button>
+                <button id="btn-pause-menu" class="menu-btn" type="button">Main Menu</button>
+            </nav>
+        </section>
+
+        <!-- Level Completed Overlay -->
+        <section id="level-complete-screen" class="screen" aria-label="Level Completed" hidden>
+            <h2>Level Completed</h2>
+            <p id="level-complete-info" class="game-subtitle">You survived the chamber.</p>
+            <nav class="menu-actions">
+                <button id="btn-next-level" class="menu-btn" type="button">Next Level</button>
+                <button id="btn-complete-menu" class="menu-btn" type="button">Main Menu</button>
+            </nav>
+        </section>
+
+        <!-- Game Over Overlay -->
+        <section id="game-over-screen" class="screen" aria-label="Game Over" hidden>
+            <h2>Game Over</h2>
+            <p class="game-subtitle">The bellows claimed your sanity.</p>
+            <nav class="menu-actions">
+                <button id="btn-retry-level" class="menu-btn" type="button">Retry Level</button>
+                <button id="btn-gameover-menu" class="menu-btn" type="button">Main Menu</button>
+            </nav>
+        </section>
+
+        <!-- Final Victory Overlay -->
+        <section id="victory-screen" class="screen" aria-label="Final Victory" hidden>
+            <h2>Final Victory</h2>
+            <p class="game-subtitle">You escaped the Kaleido Bellows!</p>
+            <nav class="menu-actions">
+                <button id="btn-play-again" class="menu-btn" type="button">Play Again</button>
+                <button id="btn-victory-menu" class="menu-btn" type="button">Main Menu</button>
+            </nav>
         </section>
     </main>
 
