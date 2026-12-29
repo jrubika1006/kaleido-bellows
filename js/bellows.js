@@ -17,8 +17,11 @@ export function createBellowsSystem(level = 1) {
         { id: 3, label: "West", x: 155, y: 290, nodeX: 305, nodeY: 290, color: "#38bdf8" },
     ];
 
-    // Level 1 ("The Silent Rose"): 1 bellows mechanism (South)
-    const specs = level === 1 ? [allSpecs[2]] : allSpecs;
+    // Level 1 ("The Silent Rose"): 1 bellows (South)
+    // Level 2 ("The Crimson Forge"): 2 bellows (West & East)
+    let specs = allSpecs;
+    if (level === 1) specs = [allSpecs[2]];
+    else if (level === 2) specs = [allSpecs[3], allSpecs[1]];
 
     return specs.map((s) => ({
         ...s,

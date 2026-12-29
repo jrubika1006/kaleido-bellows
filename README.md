@@ -36,4 +36,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 12:** Individual hearth temperature management, target ranges, and overheat/cooling warnings
 - [x] **Phase 13:** Symmetry-axis alignment mechanics with level-scaled complexity and alignment indicators
 - [x] **Phase 14:** Level 1 ("The Silent Rose") — 1 bellows, 2 linked hearths, 1 symmetry axis, 30s hold-to-win goal
-- [ ] **Phase 15–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 15:** Level 2 ("The Crimson Forge") — Darker crimson arena, 2 bellows, 3 linked hearths, multiple symmetry axes, 45s goal
+- [ ] **Phase 16–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish

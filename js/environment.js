@@ -159,9 +159,9 @@ function drawObstacles(ctx, time) {
     });
 }
 
-export function renderEnvironment(ctx, width, height, time) {
-    // Deep void base
-    ctx.fillStyle = "#07040c";
+export function renderEnvironment(ctx, width, height, time, level = 1) {
+    // Deep void base (darker in Level 2+)
+    ctx.fillStyle = level >= 2 ? "#040207" : "#07040c";
     ctx.fillRect(0, 0, width, height);
 
     // Central stained-glass rose window
@@ -169,6 +169,15 @@ export function renderEnvironment(ctx, width, height, time) {
 
     // Cathedral arches & ancient forge hearth glow
     drawCathedralAndForge(ctx, width, height, time);
+
+    // Crimson Forge atmospheric vignette for Level 2+
+    if (level >= 2) {
+        const vignette = ctx.createRadialGradient(width / 2, height / 2, 160, width / 2, height / 2, 460);
+        vignette.addColorStop(0, "rgba(184, 29, 58, 0)");
+        vignette.addColorStop(1, "rgba(120, 10, 30, 0.35)");
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, width, height);
+    }
 
     // Environmental obstacles (forge braziers)
     drawObstacles(ctx, time);

@@ -40,7 +40,13 @@ let bellowsList = createBellowsSystem(1);
 let hearthsList = createHearthsSystem(1);
 let symmetryAxes = createSymmetrySystem(1);
 let holdTimer = 0;
-const LEVEL_1_GOAL_SECONDS = 30;
+const LEVEL_GOALS = { 1: 30, 2: 45, 3: 55, 4: 60 };
+const LEVEL_NAMES = {
+    1: "The Silent Rose",
+    2: "The Crimson Forge",
+    3: "The Bellows Chamber",
+    4: "The Kaleido Core",
+};
 const input = { left: false, right: false, up: false, down: false };
 
 function syncUI(activeState) {
@@ -211,15 +217,16 @@ function update(dt) {
             holdTimer += dt;
             gameState.score = Math.floor(holdTimer * 10);
             if (hudScore) hudScore.textContent = `Score: ${gameState.score}`;
-            if (holdTimer >= LEVEL_1_GOAL_SECONDS) {
-                setGameState(GAME_STATES.LEVEL_COMPLETED);
+            const goalSeconds = LEVEL_GOALS[gameState.currentLevel] || 30;
+            if (holdTimer >= goalSeconds) {
+                setGameState(gameState.currentLevel >= MAX_LEVELS ? GAME_STATES.VICTORY : GAME_STATES.LEVEL_COMPLETED);
             }
         }
     }
 }
 
 function render() {
-    renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time);
+    renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time, gameState.currentLevel);
 
     if (gameState.current === GAME_STATES.PLAYING || gameState.current === GAME_STATES.PAUSED) {
         renderSymmetryAxes(ctx, symmetryAxes, gameState.time);
@@ -227,15 +234,15 @@ function render() {
         renderBellows(ctx, bellowsList, gameState.time);
         renderPlayer(ctx, player);
 
-        // Level 1 ("The Silent Rose") in-game instruction & 30s hold timer
         ctx.save();
         ctx.textAlign = "center";
         ctx.font = "12px 'Courier New', monospace";
         ctx.fillStyle = "#e2e0e5";
-        const levelLabel = gameState.currentLevel === 1 ? "The Silent Rose" : `Level ${gameState.currentLevel}`;
-        const remaining = Math.max(0, Math.ceil(LEVEL_1_GOAL_SECONDS - holdTimer));
+        const levelLabel = LEVEL_NAMES[gameState.currentLevel] || `Level ${gameState.currentLevel}`;
+        const goalSeconds = LEVEL_GOALS[gameState.currentLevel] || 30;
+        const remaining = Math.max(0, Math.ceil(goalSeconds - holdTimer));
         ctx.fillText(
-            `${levelLabel} — Keep hearths in range (Hold Space/Click at bellows) | Goal: ${remaining}s`,
+            `${levelLabel} — Keep all hearths in range | Goal: ${remaining}s`,
             CANVAS_WIDTH / 2,
             CANVAS_HEIGHT - 16
         );

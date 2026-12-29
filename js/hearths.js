@@ -4,26 +4,37 @@
  */
 
 export function createHearthsSystem(level = 1) {
-    // Level 1 ("The Silent Rose"): 2 linked hearths connected to the South bellows (id: 2)
-    const specs =
-        level === 1
-            ? [
-                  { id: 0, x: 220, y: 290, linkedBellows: [2], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
-                  { id: 1, x: 580, y: 290, linkedBellows: [2], color: "#a855f7", targetMin: 240, targetMax: 380 },
-              ]
-            : [
-                  { id: 0, x: 220, y: 210, linkedBellows: [0, 3], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
-                  { id: 1, x: 580, y: 210, linkedBellows: [0, 1], color: "#e62e50", targetMin: 260, targetMax: 400 },
-                  { id: 2, x: 580, y: 410, linkedBellows: [1, 2], color: "#a855f7", targetMin: 250, targetMax: 390 },
-                  { id: 3, x: 220, y: 410, linkedBellows: [2, 3], color: "#38bdf8", targetMin: 230, targetMax: 370 },
-              ];
+    // Level 1 ("The Silent Rose"): 2 linked hearths connected to South bellows (id: 2)
+    // Level 2 ("The Crimson Forge"): 3 linked hearths connected to West (3) & East (1) bellows
+    let specs;
+    if (level === 1) {
+        specs = [
+            { id: 0, x: 220, y: 290, linkedBellows: [2], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
+            { id: 1, x: 580, y: 290, linkedBellows: [2], color: "#a855f7", targetMin: 240, targetMax: 380 },
+        ];
+    } else if (level === 2) {
+        specs = [
+            { id: 0, x: 220, y: 210, linkedBellows: [3], color: "#ff9e3d", targetMin: 260, targetMax: 370 },
+            { id: 1, x: 580, y: 210, linkedBellows: [1], color: "#e62e50", targetMin: 270, targetMax: 380 },
+            { id: 2, x: 400, y: 430, linkedBellows: [1, 3], color: "#a855f7", targetMin: 280, targetMax: 390 },
+        ];
+    } else {
+        specs = [
+            { id: 0, x: 220, y: 210, linkedBellows: [0, 3], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
+            { id: 1, x: 580, y: 210, linkedBellows: [0, 1], color: "#e62e50", targetMin: 260, targetMax: 400 },
+            { id: 2, x: 580, y: 410, linkedBellows: [1, 2], color: "#a855f7", targetMin: 250, targetMax: 390 },
+            { id: 3, x: 220, y: 410, linkedBellows: [2, 3], color: "#38bdf8", targetMin: 230, targetMax: 370 },
+        ];
+    }
+
+    const coolRate = level >= 2 ? 13 : 9;
 
     return specs.map((h) => ({
         ...h,
         radius: 22,
         temp: 180,          // Current temperature (°C)
         maxTemp: 550,
-        coolRate: 9,        // °C per second natural cooling
+        coolRate,           // °C per second natural cooling
         status: "COOLING",  // "COOLING" | "OPTIMAL" | "OVERHEAT"
         pulseAnim: 0,
         airflowPackets: [],
