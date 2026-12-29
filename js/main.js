@@ -7,6 +7,7 @@ import { GAME_STATES, MAX_LEVELS, gameState, setGameState, onStateChange } from 
 import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
 import { createBellowsSystem, updateBellows, startCompression, releaseCompression, renderBellows } from "./bellows.js";
+import { createHearthsSystem, triggerHearthAirflow, updateHearths, renderHearths } from "./hearths.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -35,6 +36,7 @@ const hudScore = document.getElementById("hud-score");
 const ARENA_BOUNDS = { left: 54, right: CANVAS_WIDTH - 54, top: 64, bottom: CANVAS_HEIGHT - 20 };
 const player = createPlayer(CANVAS_WIDTH / 2, 440);
 let bellowsList = createBellowsSystem();
+let hearthsList = createHearthsSystem();
 const input = { left: false, right: false, up: false, down: false };
 
 function syncUI(activeState) {
@@ -156,7 +158,10 @@ function setupUIEvents() {
         if (key === "s" || e.key === "ArrowDown") input.down = false;
         if (key === " " || key === "e") {
             if (gameState.current === GAME_STATES.PLAYING) {
-                releaseCompression(bellowsList);
+                const released = releaseCompression(bellowsList);
+                if (released) {
+                    triggerHearthAirflow(hearthsList, released);
+                }
             }
         }
     });
@@ -169,7 +174,10 @@ function setupUIEvents() {
     });
     window.addEventListener("mouseup", () => {
         if (gameState.current === GAME_STATES.PLAYING) {
-            releaseCompression(bellowsList);
+            const released = releaseCompression(bellowsList);
+            if (released) {
+                triggerHearthAirflow(hearthsList, released);
+            }
         }
     });
 
@@ -191,6 +199,7 @@ function update(dt) {
     if (gameState.current === GAME_STATES.PLAYING) {
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
         updateBellows(bellowsList, player, dt);
+        updateHearths(hearthsList, dt);
     }
 }
 
@@ -198,6 +207,7 @@ function render() {
     renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time);
 
     if (gameState.current === GAME_STATES.PLAYING || gameState.current === GAME_STATES.PAUSED) {
+        renderHearths(ctx, hearthsList, bellowsList, gameState.time);
         renderBellows(ctx, bellowsList, gameState.time);
         renderPlayer(ctx, player);
     }
@@ -221,6 +231,7 @@ function init() {
         if (nextState === GAME_STATES.PLAYING && prevState !== GAME_STATES.PAUSED) {
             resetPlayer(player, CANVAS_WIDTH / 2, 440);
             bellowsList = createBellowsSystem();
+            hearthsList = createHearthsSystem();
         }
         syncUI(nextState);
     });
