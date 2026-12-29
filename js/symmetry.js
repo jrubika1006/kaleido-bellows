@@ -45,6 +45,20 @@ export function areAllAxesAligned(axes) {
     return axes.every((a) => a.aligned);
 }
 
+let chaosTimer = 0;
+export function updateSymmetryAxes(axes, level, dt) {
+    if (level < 4) return;
+    chaosTimer += dt;
+    if (chaosTimer >= 10) {
+        chaosTimer = 0;
+        const target = axes[Math.floor(Math.random() * axes.length)];
+        if (target) {
+            target.currentDeg = (target.currentDeg + target.stepDeg) % 360;
+            target.aligned = target.currentDeg === target.targetDeg;
+        }
+    }
+}
+
 export function renderSymmetryAxes(ctx, axes, time) {
     const pulse = 0.5 + 0.5 * Math.sin(time * 5);
 

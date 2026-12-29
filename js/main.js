@@ -8,7 +8,7 @@ import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
 import { createBellowsSystem, updateBellows, startCompression, releaseCompression, renderBellows } from "./bellows.js";
 import { createHearthsSystem, triggerHearthAirflow, updateHearths, areAllHearthsInRange, renderHearths } from "./hearths.js";
-import { createSymmetrySystem, rotateSymmetryAxis, renderSymmetryAxes } from "./symmetry.js";
+import { createSymmetrySystem, rotateSymmetryAxis, updateSymmetryAxes, renderSymmetryAxes } from "./symmetry.js";
 import { createFloorTiles, updateFloorTiles, renderFloorTiles } from "./floorTiles.js";
 
 const CANVAS_WIDTH = 800;
@@ -42,12 +42,12 @@ let hearthsList = createHearthsSystem(1);
 let symmetryAxes = createSymmetrySystem(1);
 let floorTiles = createFloorTiles(1);
 let holdTimer = 0;
-const LEVEL_GOALS = { 1: 30, 2: 45, 3: 60, 4: 60 };
+const LEVEL_GOALS = { 1: 30, 2: 45, 3: 60, 4: 75 };
 const LEVEL_NAMES = {
     1: "The Silent Rose",
     2: "The Crimson Forge",
     3: "The Fractured Sanctum",
-    4: "The Kaleido Core",
+    4: "The Hollow Kaleidoscope",
 };
 const input = { left: false, right: false, up: false, down: false };
 
@@ -219,6 +219,7 @@ function update(dt) {
         }
         updateBellows(bellowsList, player, dt);
         updateHearths(hearthsList, dt);
+        updateSymmetryAxes(symmetryAxes, gameState.currentLevel, dt);
 
         if (areAllHearthsInRange(hearthsList)) {
             holdTimer += dt;

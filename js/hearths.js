@@ -27,7 +27,7 @@ export function createHearthsSystem(level = 1) {
         ];
     }
 
-    const coolRate = level >= 2 ? 13 : 9;
+    const coolRate = level >= 4 ? 16 : level >= 2 ? 13 : 9;
 
     return specs.map((h) => ({
         ...h,
