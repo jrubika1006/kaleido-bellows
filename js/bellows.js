@@ -9,13 +9,16 @@ export const AIRFLOW_STATES = {
     RELEASING: "RELEASING",
 };
 
-export function createBellowsSystem() {
-    const specs = [
+export function createBellowsSystem(level = 1) {
+    const allSpecs = [
         { id: 0, label: "North", x: 400, y: 115, nodeX: 400, nodeY: 195, color: "#ff9e3d" },
         { id: 1, label: "East", x: 645, y: 290, nodeX: 495, nodeY: 290, color: "#e62e50" },
         { id: 2, label: "South", x: 400, y: 495, nodeX: 400, nodeY: 385, color: "#a855f7" },
         { id: 3, label: "West", x: 155, y: 290, nodeX: 305, nodeY: 290, color: "#38bdf8" },
     ];
+
+    // Level 1 ("The Silent Rose"): 1 bellows mechanism (South)
+    const specs = level === 1 ? [allSpecs[2]] : allSpecs;
 
     return specs.map((s) => ({
         ...s,

@@ -35,4 +35,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 11:** Airflow networks & linked forge hearths with animated paths and connection indicators
 - [x] **Phase 12:** Individual hearth temperature management, target ranges, and overheat/cooling warnings
 - [x] **Phase 13:** Symmetry-axis alignment mechanics with level-scaled complexity and alignment indicators
-- [ ] **Phase 14–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 14:** Level 1 ("The Silent Rose") — 1 bellows, 2 linked hearths, 1 symmetry axis, 30s hold-to-win goal
+- [ ] **Phase 15–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish

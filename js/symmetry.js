@@ -7,10 +7,11 @@ const CENTER_X = 400;
 const CENTER_Y = 290;
 
 export function createSymmetrySystem(level = 1) {
-    // Complexity scales with level:
-    // Level 1: 90° steps, 2 axes misaligned
-    // Level 2: 90° steps, 3 axes misaligned
-    // Level 3-4: 45° steps, all 4 axes misaligned
+    // Level 1 ("The Silent Rose"): 1 simple symmetry axis
+    if (level === 1) {
+        return [{ id: 2, targetDeg: 180, currentDeg: 270, stepDeg: 90, aligned: false }];
+    }
+
     const stepDeg = level >= 3 ? 45 : 90;
     const totalSteps = 360 / stepDeg;
     const misalignedCount = Math.min(4, level + 1);

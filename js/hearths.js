@@ -3,13 +3,20 @@
  * Phase 12: Forge Temperature Management & Overheat/Cooling Warnings
  */
 
-export function createHearthsSystem() {
-    const specs = [
-        { id: 0, x: 220, y: 210, linkedBellows: [0, 3], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
-        { id: 1, x: 580, y: 210, linkedBellows: [0, 1], color: "#e62e50", targetMin: 260, targetMax: 400 },
-        { id: 2, x: 580, y: 410, linkedBellows: [1, 2], color: "#a855f7", targetMin: 250, targetMax: 390 },
-        { id: 3, x: 220, y: 410, linkedBellows: [2, 3], color: "#38bdf8", targetMin: 230, targetMax: 370 },
-    ];
+export function createHearthsSystem(level = 1) {
+    // Level 1 ("The Silent Rose"): 2 linked hearths connected to the South bellows (id: 2)
+    const specs =
+        level === 1
+            ? [
+                  { id: 0, x: 220, y: 290, linkedBellows: [2], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
+                  { id: 1, x: 580, y: 290, linkedBellows: [2], color: "#a855f7", targetMin: 240, targetMax: 380 },
+              ]
+            : [
+                  { id: 0, x: 220, y: 210, linkedBellows: [0, 3], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
+                  { id: 1, x: 580, y: 210, linkedBellows: [0, 1], color: "#e62e50", targetMin: 260, targetMax: 400 },
+                  { id: 2, x: 580, y: 410, linkedBellows: [1, 2], color: "#a855f7", targetMin: 250, targetMax: 390 },
+                  { id: 3, x: 220, y: 410, linkedBellows: [2, 3], color: "#38bdf8", targetMin: 230, targetMax: 370 },
+              ];
 
     return specs.map((h) => ({
         ...h,

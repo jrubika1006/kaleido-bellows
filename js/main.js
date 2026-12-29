@@ -7,7 +7,7 @@ import { GAME_STATES, MAX_LEVELS, gameState, setGameState, onStateChange } from 
 import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
 import { createBellowsSystem, updateBellows, startCompression, releaseCompression, renderBellows } from "./bellows.js";
-import { createHearthsSystem, triggerHearthAirflow, updateHearths, renderHearths } from "./hearths.js";
+import { createHearthsSystem, triggerHearthAirflow, updateHearths, areAllHearthsInRange, renderHearths } from "./hearths.js";
 import { createSymmetrySystem, rotateSymmetryAxis, renderSymmetryAxes } from "./symmetry.js";
 
 const CANVAS_WIDTH = 800;
@@ -36,9 +36,11 @@ const hudScore = document.getElementById("hud-score");
 
 const ARENA_BOUNDS = { left: 54, right: CANVAS_WIDTH - 54, top: 64, bottom: CANVAS_HEIGHT - 20 };
 const player = createPlayer(CANVAS_WIDTH / 2, 440);
-let bellowsList = createBellowsSystem();
-let hearthsList = createHearthsSystem();
+let bellowsList = createBellowsSystem(1);
+let hearthsList = createHearthsSystem(1);
 let symmetryAxes = createSymmetrySystem(1);
+let holdTimer = 0;
+const LEVEL_1_GOAL_SECONDS = 30;
 const input = { left: false, right: false, up: false, down: false };
 
 function syncUI(activeState) {
@@ -204,6 +206,15 @@ function update(dt) {
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
         updateBellows(bellowsList, player, dt);
         updateHearths(hearthsList, dt);
+
+        if (areAllHearthsInRange(hearthsList)) {
+            holdTimer += dt;
+            gameState.score = Math.floor(holdTimer * 10);
+            if (hudScore) hudScore.textContent = `Score: ${gameState.score}`;
+            if (holdTimer >= LEVEL_1_GOAL_SECONDS) {
+                setGameState(GAME_STATES.LEVEL_COMPLETED);
+            }
+        }
     }
 }
 
@@ -215,6 +226,20 @@ function render() {
         renderHearths(ctx, hearthsList, bellowsList, gameState.time);
         renderBellows(ctx, bellowsList, gameState.time);
         renderPlayer(ctx, player);
+
+        // Level 1 ("The Silent Rose") in-game instruction & 30s hold timer
+        ctx.save();
+        ctx.textAlign = "center";
+        ctx.font = "12px 'Courier New', monospace";
+        ctx.fillStyle = "#e2e0e5";
+        const levelLabel = gameState.currentLevel === 1 ? "The Silent Rose" : `Level ${gameState.currentLevel}`;
+        const remaining = Math.max(0, Math.ceil(LEVEL_1_GOAL_SECONDS - holdTimer));
+        ctx.fillText(
+            `${levelLabel} — Keep hearths in range (Hold Space/Click at bellows) | Goal: ${remaining}s`,
+            CANVAS_WIDTH / 2,
+            CANVAS_HEIGHT - 16
+        );
+        ctx.restore();
     }
 }
 
@@ -235,9 +260,10 @@ function init() {
     onStateChange((nextState, prevState) => {
         if (nextState === GAME_STATES.PLAYING && prevState !== GAME_STATES.PAUSED) {
             resetPlayer(player, CANVAS_WIDTH / 2, 440);
-            bellowsList = createBellowsSystem();
-            hearthsList = createHearthsSystem();
+            bellowsList = createBellowsSystem(gameState.currentLevel);
+            hearthsList = createHearthsSystem(gameState.currentLevel);
             symmetryAxes = createSymmetrySystem(gameState.currentLevel);
+            holdTimer = 0;
         }
         syncUI(nextState);
     });
