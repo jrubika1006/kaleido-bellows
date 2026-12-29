@@ -25,4 +25,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 1:** Project initialization, folder structure, Git setup
 - [x] **Phase 2:** HTML structure (game container, canvas, main menu, instructions, 4-level selection, and game HUD)
 - [x] **Phase 3:** Gothic horror theme & CSS3 stained-glass rose window UI design
-- [ ] **Phase 4–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 4:** HTML5 Canvas setup, `requestAnimationFrame` game loop, delta-time, and background rendering
+- [ ] **Phase 5–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
