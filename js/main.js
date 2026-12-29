@@ -212,7 +212,11 @@ function update(dt) {
 
     if (gameState.current === GAME_STATES.PLAYING) {
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
-        updateFloorTiles(floorTiles, player, dt);
+        const playerFell = updateFloorTiles(floorTiles, player, dt);
+        if (playerFell) {
+            setGameState(GAME_STATES.GAME_OVER);
+            return;
+        }
         updateBellows(bellowsList, player, dt);
         updateHearths(hearthsList, dt);
 
