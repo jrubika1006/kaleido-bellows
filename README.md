@@ -23,4 +23,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 ## Development Phases (1 / 25)
 
 - [x] **Phase 1:** Project initialization, folder structure, Git setup
-- [ ] **Phase 2–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 2:** HTML structure (game container, canvas, main menu, instructions, 4-level selection, and game HUD)
+- [ ] **Phase 3–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
