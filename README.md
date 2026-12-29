@@ -31,4 +31,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 7:** Procedural gothic player character with idle/movement animations and lantern aura
 - [x] **Phase 8:** Smooth WASD/Arrow movement, obstacle & boundary collision, and focus-safe key handling
 - [x] **Phase 9:** Symmetry Shard Bellows mechanism with selectable bellows, conduits, and rose-window nodes
-- [ ] **Phase 10–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 10:** Bellows compression & release mechanic (Spacebar/Mouse) with visible airflow particle effects
+- [ ] **Phase 11–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish

@@ -6,7 +6,7 @@
 import { GAME_STATES, MAX_LEVELS, gameState, setGameState, onStateChange } from "./gameState.js";
 import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
-import { createBellowsSystem, updateBellows, pumpSelectedBellows, renderBellows } from "./bellows.js";
+import { createBellowsSystem, updateBellows, startCompression, releaseCompression, renderBellows } from "./bellows.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -133,9 +133,9 @@ function setupUIEvents() {
         if (key === "w" || e.key === "ArrowUp") input.up = true;
         if (key === "s" || e.key === "ArrowDown") input.down = true;
 
-        if (key === " " || key === "e") {
+        if ((key === " " || key === "e") && !e.repeat) {
             if (gameState.current === GAME_STATES.PLAYING) {
-                pumpSelectedBellows(bellowsList);
+                startCompression(bellowsList);
             }
         }
 
@@ -154,6 +154,23 @@ function setupUIEvents() {
         if (key === "d" || e.key === "ArrowRight") input.right = false;
         if (key === "w" || e.key === "ArrowUp") input.up = false;
         if (key === "s" || e.key === "ArrowDown") input.down = false;
+        if (key === " " || key === "e") {
+            if (gameState.current === GAME_STATES.PLAYING) {
+                releaseCompression(bellowsList);
+            }
+        }
+    });
+
+    // Mouse interaction for bellows compression & release
+    canvas.addEventListener("mousedown", () => {
+        if (gameState.current === GAME_STATES.PLAYING) {
+            startCompression(bellowsList);
+        }
+    });
+    window.addEventListener("mouseup", () => {
+        if (gameState.current === GAME_STATES.PLAYING) {
+            releaseCompression(bellowsList);
+        }
     });
 
     // Clear held keys if window loses focus to prevent stuck movement
