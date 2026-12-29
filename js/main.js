@@ -6,6 +6,7 @@
 import { GAME_STATES, MAX_LEVELS, gameState, setGameState, onStateChange } from "./gameState.js";
 import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
+import { createBellowsSystem, updateBellows, pumpSelectedBellows, renderBellows } from "./bellows.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -33,6 +34,7 @@ const hudScore = document.getElementById("hud-score");
 
 const ARENA_BOUNDS = { left: 54, right: CANVAS_WIDTH - 54, top: 64, bottom: CANVAS_HEIGHT - 20 };
 const player = createPlayer(CANVAS_WIDTH / 2, 440);
+let bellowsList = createBellowsSystem();
 const input = { left: false, right: false, up: false, down: false };
 
 function syncUI(activeState) {
@@ -131,6 +133,12 @@ function setupUIEvents() {
         if (key === "w" || e.key === "ArrowUp") input.up = true;
         if (key === "s" || e.key === "ArrowDown") input.down = true;
 
+        if (key === " " || key === "e") {
+            if (gameState.current === GAME_STATES.PLAYING) {
+                pumpSelectedBellows(bellowsList);
+            }
+        }
+
         if (e.key === "Escape" || key === "p") {
             if (gameState.current === GAME_STATES.PLAYING) {
                 setGameState(GAME_STATES.PAUSED);
@@ -165,6 +173,7 @@ function update(dt) {
 
     if (gameState.current === GAME_STATES.PLAYING) {
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
+        updateBellows(bellowsList, player, dt);
     }
 }
 
@@ -172,6 +181,7 @@ function render() {
     renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time);
 
     if (gameState.current === GAME_STATES.PLAYING || gameState.current === GAME_STATES.PAUSED) {
+        renderBellows(ctx, bellowsList, gameState.time);
         renderPlayer(ctx, player);
     }
 }
@@ -193,6 +203,7 @@ function init() {
     onStateChange((nextState, prevState) => {
         if (nextState === GAME_STATES.PLAYING && prevState !== GAME_STATES.PAUSED) {
             resetPlayer(player, CANVAS_WIDTH / 2, 440);
+            bellowsList = createBellowsSystem();
         }
         syncUI(nextState);
     });

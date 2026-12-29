@@ -30,4 +30,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 6:** Stained-glass rose window, gothic cathedral, and ancient forge environment with atmospheric embers
 - [x] **Phase 7:** Procedural gothic player character with idle/movement animations and lantern aura
 - [x] **Phase 8:** Smooth WASD/Arrow movement, obstacle & boundary collision, and focus-safe key handling
-- [ ] **Phase 9–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 9:** Symmetry Shard Bellows mechanism with selectable bellows, conduits, and rose-window nodes
+- [ ] **Phase 10–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
