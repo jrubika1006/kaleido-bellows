@@ -1,3 +1,23 @@
+/* ==========================================================================
+   KALEIDO BELLOWS — Phase 3: Gothic Horror & Stained-Glass Rose Window Theme
+   ========================================================================== */
+
+:root {
+    --bg-black: #050308;
+    --bg-deep-purple: #12081c;
+    --bg-panel: rgba(16, 8, 26, 0.88);
+    --crimson: #b81d3a;
+    --crimson-bright: #e62e50;
+    --violet: #6b21a8;
+    --violet-soft: #9333ea;
+    --glow-orange: #ff6b1a;
+    --glow-amber: #ff9e3d;
+    --text-primary: #f2e9f5;
+    --text-muted: #b39ec4;
+    --border-glass: rgba(147, 51, 234, 0.45);
+    --border-crimson: rgba(230, 46, 80, 0.55);
+}
+
 *,
 *::before,
 *::after {
@@ -10,25 +30,248 @@ html,
 body {
     width: 100%;
     height: 100%;
-    background-color: #050507;
-    color: #e2e0e5;
-    font-family: "Courier New", Courier, monospace;
+    background-color: var(--bg-black);
+    background-image:
+        radial-gradient(circle at 50% 50%, rgba(107, 33, 168, 0.22) 0%, transparent 65%),
+        radial-gradient(circle at 20% 20%, rgba(184, 29, 58, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 107, 26, 0.1) 0%, transparent 50%);
+    color: var(--text-primary);
+    font-family: "Georgia", "Times New Roman", serif;
     overflow: hidden;
-}
-
-.game-container {
-    width: 100%;
-    height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+/* Game Container & Rose-Window Frame */
+.game-container {
+    position: relative;
+    width: min(800px, 96vw);
+    aspect-ratio: 4 / 3;
+    max-height: 94vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    border: 2px solid var(--border-glass);
+    background: var(--bg-deep-purple);
+    box-shadow:
+        0 0 40px rgba(107, 33, 168, 0.45),
+        0 0 80px rgba(184, 29, 58, 0.25),
+        inset 0 0 45px rgba(0, 0, 0, 0.85);
+    overflow: hidden;
+}
+
 #gameCanvas {
     display: block;
-    background-color: #0b0a0e;
-    border: 1px solid #2a1f2d;
-    box-shadow: 0 0 32px rgba(120, 15, 45, 0.25);
-    max-width: 100vw;
-    max-height: 100vh;
+    width: 100%;
+    height: 100%;
+    background-color: #09050f;
+}
+
+/* Shared Overlay Screens (Stained-Glass Panels) */
+.screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(107, 33, 168, 0.28) 0%, rgba(5, 3, 8, 0.94) 72%),
+        repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            rgba(184, 29, 58, 0.06) 0deg 15deg,
+            rgba(255, 107, 26, 0.04) 15deg 30deg,
+            rgba(107, 33, 168, 0.06) 30deg 45deg
+        );
+    backdrop-filter: blur(6px);
+    z-index: 10;
+}
+
+.screen[hidden] {
+    display: none;
+}
+
+/* Gothic Typography */
+.game-title {
+    font-size: clamp(2rem, 5.5vw, 3.4rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-shadow:
+        0 0 12px var(--crimson-bright),
+        0 0 28px var(--violet-soft),
+        0 0 42px rgba(255, 107, 26, 0.45);
+    margin-bottom: 0.4rem;
+}
+
+.game-subtitle {
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(0.8rem, 1.8vw, 1rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--glow-amber);
+    text-shadow: 0 0 10px rgba(255, 107, 26, 0.55);
+    margin-bottom: 2.2rem;
+}
+
+.screen h2 {
+    font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    text-shadow: 0 0 14px var(--violet-soft), 0 0 24px var(--crimson);
+    margin-bottom: 1.4rem;
+}
+
+/* Menu Navigation */
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: min(280px, 80%);
+}
+
+/* Stained-Glass Gothic Buttons */
+.menu-btn,
+.level-btn,
+.hud-btn {
+    position: relative;
+    font-family: "Georgia", "Times New Roman", serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    background: linear-gradient(145deg, rgba(107, 33, 168, 0.45), rgba(18, 8, 28, 0.92));
+    border: 1px solid var(--border-crimson);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    box-shadow:
+        0 0 14px rgba(184, 29, 58, 0.25),
+        inset 0 0 12px rgba(147, 51, 234, 0.22);
+}
+
+.menu-btn {
+    padding: 0.85rem 1.5rem;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+}
+
+.menu-btn:hover,
+.level-btn:hover,
+.hud-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--glow-orange);
+    background: linear-gradient(145deg, rgba(184, 29, 58, 0.55), rgba(107, 33, 168, 0.55));
+    box-shadow:
+        0 0 20px rgba(255, 107, 26, 0.55),
+        0 0 32px rgba(230, 46, 80, 0.35),
+        inset 0 0 14px rgba(255, 158, 61, 0.25);
+}
+
+.menu-btn:active,
+.level-btn:active,
+.hud-btn:active {
+    transform: translateY(0);
+}
+
+/* Instructions Panel */
+.instructions-content {
+    width: min(520px, 92%);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.6rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    box-shadow: inset 0 0 24px rgba(107, 33, 168, 0.25);
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(0.82rem, 1.7vw, 0.95rem);
+    line-height: 1.65;
+    color: var(--text-muted);
+}
+
+.instructions-content strong {
+    color: var(--glow-amber);
+}
+
+/* Level Selection Grid (4 Planned Levels) */
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+    gap: 1rem;
+    width: min(520px, 94%);
+    margin-bottom: 1.6rem;
+}
+
+.level-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 1rem 0.75rem;
+}
+
+.level-num {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: var(--glow-orange);
+    letter-spacing: 0.16em;
+}
+
+.level-name {
+    font-size: clamp(0.88rem, 1.8vw, 1rem);
+    color: var(--text-primary);
+}
+
+/* In-Game HUD Overlay */
+.hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hud[hidden] {
+    display: none;
+}
+
+.hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(180deg, rgba(5, 3, 8, 0.88) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(147, 51, 234, 0.25);
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(0.75rem, 1.6vw, 0.92rem);
+}
+
+.hud-item {
+    color: var(--text-primary);
+    text-shadow: 0 0 8px rgba(147, 51, 234, 0.6);
+}
+
+#hud-sanity {
+    color: var(--glow-amber);
+}
+
+.hud-btn {
+    pointer-events: auto;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.78rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 540px) {
+    .level-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hud-top {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
 }
