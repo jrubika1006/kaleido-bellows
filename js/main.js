@@ -9,6 +9,7 @@ import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.
 import { createBellowsSystem, updateBellows, startCompression, releaseCompression, renderBellows } from "./bellows.js";
 import { createHearthsSystem, triggerHearthAirflow, updateHearths, areAllHearthsInRange, renderHearths } from "./hearths.js";
 import { createSymmetrySystem, rotateSymmetryAxis, renderSymmetryAxes } from "./symmetry.js";
+import { createFloorTiles, updateFloorTiles, renderFloorTiles } from "./floorTiles.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -39,6 +40,7 @@ const player = createPlayer(CANVAS_WIDTH / 2, 440);
 let bellowsList = createBellowsSystem(1);
 let hearthsList = createHearthsSystem(1);
 let symmetryAxes = createSymmetrySystem(1);
+let floorTiles = createFloorTiles(1);
 let holdTimer = 0;
 const LEVEL_GOALS = { 1: 30, 2: 45, 3: 55, 4: 60 };
 const LEVEL_NAMES = {
@@ -210,6 +212,7 @@ function update(dt) {
 
     if (gameState.current === GAME_STATES.PLAYING) {
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
+        updateFloorTiles(floorTiles, player, dt);
         updateBellows(bellowsList, player, dt);
         updateHearths(hearthsList, dt);
 
@@ -229,6 +232,7 @@ function render() {
     renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time, gameState.currentLevel);
 
     if (gameState.current === GAME_STATES.PLAYING || gameState.current === GAME_STATES.PAUSED) {
+        renderFloorTiles(ctx, floorTiles, gameState.time);
         renderSymmetryAxes(ctx, symmetryAxes, gameState.time);
         renderHearths(ctx, hearthsList, bellowsList, gameState.time);
         renderBellows(ctx, bellowsList, gameState.time);
@@ -270,6 +274,7 @@ function init() {
             bellowsList = createBellowsSystem(gameState.currentLevel);
             hearthsList = createHearthsSystem(gameState.currentLevel);
             symmetryAxes = createSymmetrySystem(gameState.currentLevel);
+            floorTiles = createFloorTiles(gameState.currentLevel);
             holdTimer = 0;
         }
         syncUI(nextState);
