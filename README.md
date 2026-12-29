@@ -44,4 +44,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 20:** Horror animations & effects (smoke, moving shadows, screen shake, flickering lights, Web Audio drone + sound toggle)
 - [x] **Phase 21:** Functional HUD (level, timer, hearths, symmetry axes, airflow, floor warnings, continuous scoring)
 - [x] **Phase 22:** Complete Main Menu (Play, How to Play, Level Select, Sound, Credits) & progressive level unlocking
-- [ ] **Phase 23–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 23:** Pause, Restart, Win/Lose screens, critical temperature, floor collapse, and timer expiration conditions
+- [ ] **Phase 24–25:** Final polish, optimization, and release preparation

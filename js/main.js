@@ -49,6 +49,7 @@ let hearthsList = createHearthsSystem(1);
 let symmetryAxes = createSymmetrySystem(1);
 let floorTiles = createFloorTiles(1);
 let holdTimer = 0;
+let levelTimeLimit = 90;
 const LEVEL_GOALS = { 1: 30, 2: 45, 3: 60, 4: 75 };
 const LEVEL_NAMES = {
     1: "The Silent Rose",
@@ -275,12 +276,32 @@ function update(dt) {
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
         const playerFell = updateFloorTiles(floorTiles, player, dt);
         if (playerFell) {
+            const reasonEl = document.getElementById("game-over-reason");
+            if (reasonEl) reasonEl.textContent = "You fell through a collapsed floor tile.";
             setGameState(GAME_STATES.GAME_OVER);
             return;
         }
         updateBellows(bellowsList, player, dt);
         updateHearths(hearthsList, dt);
         updateSymmetryAxes(symmetryAxes, gameState.currentLevel, dt);
+
+        // Critical temperature check (extreme overheat >= 520°C)
+        const criticalOverheat = hearthsList.some((h) => h.temp >= 520);
+        if (criticalOverheat) {
+            const reasonEl = document.getElementById("game-over-reason");
+            if (reasonEl) reasonEl.textContent = "Critical forge overheat! The sanctum ruptured.";
+            setGameState(GAME_STATES.GAME_OVER);
+            return;
+        }
+
+        // Level timer expiration check
+        levelTimeLimit -= dt;
+        if (levelTimeLimit <= 0) {
+            const reasonEl = document.getElementById("game-over-reason");
+            if (reasonEl) reasonEl.textContent = "Time expired before stabilizing the forge.";
+            setGameState(GAME_STATES.GAME_OVER);
+            return;
+        }
 
         if (areAllHearthsInRange(hearthsList)) {
             holdTimer += dt;
@@ -348,6 +369,7 @@ function init() {
             symmetryAxes = createSymmetrySystem(gameState.currentLevel);
             floorTiles = createFloorTiles(gameState.currentLevel);
             holdTimer = 0;
+            levelTimeLimit = (LEVEL_GOALS[gameState.currentLevel] || 30) * 2.5;
         }
         syncUI(nextState);
     });
