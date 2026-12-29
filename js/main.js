@@ -8,6 +8,7 @@ import { OBSTACLES, renderEnvironment } from "./environment.js";
 import { createPlayer, resetPlayer, updatePlayer, renderPlayer } from "./player.js";
 import { createBellowsSystem, updateBellows, startCompression, releaseCompression, renderBellows } from "./bellows.js";
 import { createHearthsSystem, triggerHearthAirflow, updateHearths, renderHearths } from "./hearths.js";
+import { createSymmetrySystem, rotateSymmetryAxis, renderSymmetryAxes } from "./symmetry.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -37,6 +38,7 @@ const ARENA_BOUNDS = { left: 54, right: CANVAS_WIDTH - 54, top: 64, bottom: CANV
 const player = createPlayer(CANVAS_WIDTH / 2, 440);
 let bellowsList = createBellowsSystem();
 let hearthsList = createHearthsSystem();
+let symmetryAxes = createSymmetrySystem(1);
 const input = { left: false, right: false, up: false, down: false };
 
 function syncUI(activeState) {
@@ -161,6 +163,7 @@ function setupUIEvents() {
                 const released = releaseCompression(bellowsList);
                 if (released) {
                     triggerHearthAirflow(hearthsList, released);
+                    rotateSymmetryAxis(symmetryAxes, released.id);
                 }
             }
         }
@@ -177,6 +180,7 @@ function setupUIEvents() {
             const released = releaseCompression(bellowsList);
             if (released) {
                 triggerHearthAirflow(hearthsList, released);
+                rotateSymmetryAxis(symmetryAxes, released.id);
             }
         }
     });
@@ -207,6 +211,7 @@ function render() {
     renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time);
 
     if (gameState.current === GAME_STATES.PLAYING || gameState.current === GAME_STATES.PAUSED) {
+        renderSymmetryAxes(ctx, symmetryAxes, gameState.time);
         renderHearths(ctx, hearthsList, bellowsList, gameState.time);
         renderBellows(ctx, bellowsList, gameState.time);
         renderPlayer(ctx, player);
@@ -232,6 +237,7 @@ function init() {
             resetPlayer(player, CANVAS_WIDTH / 2, 440);
             bellowsList = createBellowsSystem();
             hearthsList = createHearthsSystem();
+            symmetryAxes = createSymmetrySystem(gameState.currentLevel);
         }
         syncUI(nextState);
     });

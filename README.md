@@ -34,4 +34,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 10:** Bellows compression & release mechanic (Spacebar/Mouse) with visible airflow particle effects
 - [x] **Phase 11:** Airflow networks & linked forge hearths with animated paths and connection indicators
 - [x] **Phase 12:** Individual hearth temperature management, target ranges, and overheat/cooling warnings
-- [ ] **Phase 13–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 13:** Symmetry-axis alignment mechanics with level-scaled complexity and alignment indicators
+- [ ] **Phase 14–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
