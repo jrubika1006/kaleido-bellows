@@ -39,4 +39,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 15:** Level 2 ("The Crimson Forge") — Darker crimson arena, 2 bellows, 3 linked hearths, multiple symmetry axes, 45s goal
 - [x] **Phase 16:** Unstable floor tiles for advanced levels with step detection, warning indicators, and crack animations
 - [x] **Phase 17:** Exact 2-second floor collapse countdown & falling Game Over trigger
-- [ ] **Phase 18–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 18:** Level 3 ("The Fractured Sanctum") — Cracked stained-glass, 3 bellows, 4 hearths, 45° symmetry axes, unstable floor, 60s goal
+- [ ] **Phase 19–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish

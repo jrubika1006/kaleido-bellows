@@ -42,11 +42,11 @@ let hearthsList = createHearthsSystem(1);
 let symmetryAxes = createSymmetrySystem(1);
 let floorTiles = createFloorTiles(1);
 let holdTimer = 0;
-const LEVEL_GOALS = { 1: 30, 2: 45, 3: 55, 4: 60 };
+const LEVEL_GOALS = { 1: 30, 2: 45, 3: 60, 4: 60 };
 const LEVEL_NAMES = {
     1: "The Silent Rose",
     2: "The Crimson Forge",
-    3: "The Bellows Chamber",
+    3: "The Fractured Sanctum",
     4: "The Kaleido Core",
 };
 const input = { left: false, right: false, up: false, down: false };

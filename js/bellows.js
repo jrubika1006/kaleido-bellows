@@ -19,9 +19,11 @@ export function createBellowsSystem(level = 1) {
 
     // Level 1 ("The Silent Rose"): 1 bellows (South)
     // Level 2 ("The Crimson Forge"): 2 bellows (West & East)
+    // Level 3 ("The Fractured Sanctum"): 3 bellows (North, East, West)
     let specs = allSpecs;
     if (level === 1) specs = [allSpecs[2]];
     else if (level === 2) specs = [allSpecs[3], allSpecs[1]];
+    else if (level === 3) specs = [allSpecs[0], allSpecs[1], allSpecs[3]];
 
     return specs.map((s) => ({
         ...s,

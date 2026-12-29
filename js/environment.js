@@ -167,6 +167,28 @@ export function renderEnvironment(ctx, width, height, time, level = 1) {
     // Central stained-glass rose window
     drawRoseWindow(ctx, width / 2, height / 2 - 10, 210, time);
 
+    // Cracked stained-glass fractures for Level 3+
+    if (level >= 3) {
+        ctx.save();
+        ctx.translate(width / 2, height / 2 - 10);
+        ctx.strokeStyle = "rgba(255, 77, 109, 0.35)";
+        ctx.lineWidth = 1.5;
+        const cracks = [
+            [0, 0, -145, -110],
+            [0, 0, 160, -85],
+            [0, 0, -120, 140],
+            [0, 0, 130, 135],
+        ];
+        cracks.forEach(([x1, y1, x2, y2]) => {
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo((x1 + x2) * 0.5 + 12, (y1 + y2) * 0.5 - 10);
+            ctx.lineTo(x2, y2);
+            ctx.stroke();
+        });
+        ctx.restore();
+    }
+
     // Cathedral arches & ancient forge hearth glow
     drawCathedralAndForge(ctx, width, height, time);
 
