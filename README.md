@@ -28,4 +28,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 4:** HTML5 Canvas setup, `requestAnimationFrame` game loop, delta-time, and background rendering
 - [x] **Phase 5:** Centralized game state management (Main Menu, Instructions, Level Select, Playing, Paused, Level Completed, Game Over, Victory)
 - [x] **Phase 6:** Stained-glass rose window, gothic cathedral, and ancient forge environment with atmospheric embers
-- [ ] **Phase 7–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 7:** Procedural gothic player character with idle/movement animations and lantern aura
+- [ ] **Phase 8–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
