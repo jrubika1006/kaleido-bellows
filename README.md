@@ -1,0 +1,26 @@
+# KALEIDO BELLOWS
+
+A 2D horror arcade game built with HTML5, CSS3, Vanilla JavaScript, and the HTML5 Canvas API.
+
+## Project Structure
+
+```text
+kaleido-bellows/
+├── html/
+│   └── index.html      # Main HTML entry point
+├── css/
+│   └── style.css       # Core styling and canvas layout
+├── js/
+│   └── main.js         # Game entry point
+├── .gitignore          # Git ignore rules
+└── README.md           # Project documentation & phase tracker
+```
+
+## Running Locally
+
+Open `html/index.html` using a local development server (e.g., VS Code Live Server or `npx serve`) so ES modules load cleanly.
+
+## Development Phases (1 / 25)
+
+- [x] **Phase 1:** Project initialization, folder structure, Git setup
+- [ ] **Phase 2–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
