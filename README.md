@@ -43,4 +43,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 19:** Level 4 ("The Hollow Kaleidoscope") — 4 bellows, 4 hearths, shifting symmetry axes, 6 unstable tiles, 75s victory goal
 - [x] **Phase 20:** Horror animations & effects (smoke, moving shadows, screen shake, flickering lights, Web Audio drone + sound toggle)
 - [x] **Phase 21:** Functional HUD (level, timer, hearths, symmetry axes, airflow, floor warnings, continuous scoring)
-- [ ] **Phase 22–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 22:** Complete Main Menu (Play, How to Play, Level Select, Sound, Credits) & progressive level unlocking
+- [ ] **Phase 23–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish

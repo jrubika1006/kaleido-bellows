@@ -15,8 +15,11 @@
             <h1 class="game-title">KALEIDO BELLOWS</h1>
             <p class="game-subtitle">A 2D Horror Arcade Experience</p>
             <nav class="menu-actions">
+                <button id="btn-quick-play" class="menu-btn" type="button">Play</button>
                 <button id="btn-play" class="menu-btn" type="button">Select Level</button>
-                <button id="btn-instructions" class="menu-btn" type="button">Instructions</button>
+                <button id="btn-instructions" class="menu-btn" type="button">How to Play</button>
+                <button id="btn-menu-sound" class="menu-btn" type="button">Sound: ON</button>
+                <button id="btn-credits" class="menu-btn" type="button">Credits</button>
             </nav>
         </section>
 
@@ -37,19 +40,19 @@
             <h2>Select Level</h2>
             <div class="level-grid">
                 <button class="level-btn" type="button" data-level="1">
-                    <span class="level-num">Level 1</span>
-                    <span class="level-name">The Foyer</span>
+                    <span class="level-num">Level 1 • Calm</span>
+                    <span class="level-name">The Silent Rose</span>
                 </button>
                 <button class="level-btn" type="button" data-level="2">
-                    <span class="level-num">Level 2</span>
-                    <span class="level-name">The Mirror Hall</span>
+                    <span class="level-num">Level 2 • Hard</span>
+                    <span class="level-name">The Crimson Forge</span>
                 </button>
                 <button class="level-btn" type="button" data-level="3">
-                    <span class="level-num">Level 3</span>
+                    <span class="level-num">Level 3 • Intense</span>
                     <span class="level-name">The Fractured Sanctum</span>
                 </button>
                 <button class="level-btn" type="button" data-level="4">
-                    <span class="level-num">Level 4</span>
+                    <span class="level-num">Level 4 • Nightmare</span>
                     <span class="level-name">The Hollow Kaleidoscope</span>
                 </button>
             </div>
@@ -109,6 +112,16 @@
                 <button id="btn-play-again" class="menu-btn" type="button">Play Again</button>
                 <button id="btn-victory-menu" class="menu-btn" type="button">Main Menu</button>
             </nav>
+        </section>
+        <!-- Credits Overlay -->
+        <section id="credits-screen" class="screen" aria-label="Credits" hidden>
+            <h2>Credits</h2>
+            <div class="instructions-content">
+                <p><strong>KALEIDO BELLOWS</strong></p>
+                <p>Created by Rubika</p>
+                <p>Built with HTML5 Canvas, CSS3 &amp; Vanilla JavaScript</p>
+            </div>
+            <button id="btn-back-from-credits" class="menu-btn" type="button">Back to Menu</button>
         </section>
     </main>
 

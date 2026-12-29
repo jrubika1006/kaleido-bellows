@@ -26,6 +26,7 @@ const screens = {
     [GAME_STATES.MAIN_MENU]: document.getElementById("main-menu"),
     [GAME_STATES.INSTRUCTIONS]: document.getElementById("instructions-screen"),
     [GAME_STATES.LEVEL_SELECT]: document.getElementById("level-select"),
+    [GAME_STATES.CREDITS]: document.getElementById("credits-screen"),
     [GAME_STATES.PLAYING]: document.getElementById("game-hud"),
     [GAME_STATES.PAUSED]: document.getElementById("pause-screen"),
     [GAME_STATES.LEVEL_COMPLETED]: document.getElementById("level-complete-screen"),
@@ -88,16 +89,41 @@ function syncUI(activeState) {
         el.hidden = stateKey !== activeState;
     });
 
+    // Lock/unlock level buttons based on progression
+    document.querySelectorAll(".level-btn").forEach((btn) => {
+        const level = Number(btn.dataset.level) || 1;
+        const locked = level > gameState.unlockedLevel;
+        btn.disabled = locked;
+        btn.style.opacity = locked ? "0.42" : "1";
+        btn.style.cursor = locked ? "not-allowed" : "pointer";
+    });
+
     updateHUD();
 }
 
 function setupUIEvents() {
     // Main Menu
+    document.getElementById("btn-quick-play")?.addEventListener("click", () => {
+        setGameState(GAME_STATES.PLAYING, { level: gameState.unlockedLevel, resetRun: true, resetScore: true });
+    });
     document.getElementById("btn-play")?.addEventListener("click", () => {
         setGameState(GAME_STATES.LEVEL_SELECT);
     });
     document.getElementById("btn-instructions")?.addEventListener("click", () => {
         setGameState(GAME_STATES.INSTRUCTIONS);
+    });
+    const btnMenuSound = document.getElementById("btn-menu-sound");
+    btnMenuSound?.addEventListener("click", () => {
+        const enabled = toggleSound();
+        btnMenuSound.textContent = enabled ? "Sound: ON" : "Sound: OFF";
+        const hudSound = document.getElementById("btn-sound");
+        if (hudSound) hudSound.textContent = btnMenuSound.textContent;
+    });
+    document.getElementById("btn-credits")?.addEventListener("click", () => {
+        setGameState(GAME_STATES.CREDITS);
+    });
+    document.getElementById("btn-back-from-credits")?.addEventListener("click", () => {
+        setGameState(GAME_STATES.MAIN_MENU);
     });
 
     // Instructions
