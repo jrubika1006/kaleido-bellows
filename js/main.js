@@ -10,6 +10,8 @@ import { createBellowsSystem, updateBellows, startCompression, releaseCompressio
 import { createHearthsSystem, triggerHearthAirflow, updateHearths, areAllHearthsInRange, renderHearths } from "./hearths.js";
 import { createSymmetrySystem, rotateSymmetryAxis, updateSymmetryAxes, renderSymmetryAxes } from "./symmetry.js";
 import { createFloorTiles, updateFloorTiles, renderFloorTiles } from "./floorTiles.js";
+import { triggerScreenShake, updateEffects, applyScreenShake, renderHorrorEffects } from "./effects.js";
+import { startAmbience, playBellowsSound, toggleSound } from "./audio.js";
 
 const CANVAS_WIDTH = 800;
 const CANVAS_HEIGHT = 600;
@@ -93,6 +95,12 @@ function setupUIEvents() {
     });
 
     // HUD & Pause
+    const btnSound = document.getElementById("btn-sound");
+    btnSound?.addEventListener("click", () => {
+        const enabled = toggleSound();
+        btnSound.textContent = enabled ? "Sound: ON" : "Sound: OFF";
+    });
+
     document.getElementById("btn-pause")?.addEventListener("click", () => {
         if (gameState.current === GAME_STATES.PLAYING) {
             setGameState(GAME_STATES.PAUSED);
@@ -172,6 +180,8 @@ function setupUIEvents() {
             if (gameState.current === GAME_STATES.PLAYING) {
                 const released = releaseCompression(bellowsList);
                 if (released) {
+                    playBellowsSound();
+                    triggerScreenShake(3.5);
                     triggerHearthAirflow(hearthsList, released);
                     rotateSymmetryAxis(symmetryAxes, released.id);
                 }
@@ -189,6 +199,8 @@ function setupUIEvents() {
         if (gameState.current === GAME_STATES.PLAYING) {
             const released = releaseCompression(bellowsList);
             if (released) {
+                playBellowsSound();
+                triggerScreenShake(3.5);
                 triggerHearthAirflow(hearthsList, released);
                 rotateSymmetryAxis(symmetryAxes, released.id);
             }
@@ -211,6 +223,7 @@ function update(dt) {
     gameState.time += dt;
 
     if (gameState.current === GAME_STATES.PLAYING) {
+        updateEffects(dt);
         updatePlayer(player, input, dt, ARENA_BOUNDS, OBSTACLES);
         const playerFell = updateFloorTiles(floorTiles, player, dt);
         if (playerFell) {
@@ -234,6 +247,8 @@ function update(dt) {
 }
 
 function render() {
+    ctx.save();
+    applyScreenShake(ctx);
     renderEnvironment(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time, gameState.currentLevel);
 
     if (gameState.current === GAME_STATES.PLAYING || gameState.current === GAME_STATES.PAUSED) {
@@ -242,6 +257,7 @@ function render() {
         renderHearths(ctx, hearthsList, bellowsList, gameState.time);
         renderBellows(ctx, bellowsList, gameState.time);
         renderPlayer(ctx, player);
+        renderHorrorEffects(ctx, CANVAS_WIDTH, CANVAS_HEIGHT, gameState.time, gameState.currentLevel, hearthsList);
 
         ctx.save();
         ctx.textAlign = "center";
@@ -257,6 +273,7 @@ function render() {
         );
         ctx.restore();
     }
+    ctx.restore();
 }
 
 function gameLoop(timestamp) {
@@ -275,6 +292,7 @@ function gameLoop(timestamp) {
 function init() {
     onStateChange((nextState, prevState) => {
         if (nextState === GAME_STATES.PLAYING && prevState !== GAME_STATES.PAUSED) {
+            startAmbience();
             resetPlayer(player, CANVAS_WIDTH / 2, 440);
             bellowsList = createBellowsSystem(gameState.currentLevel);
             hearthsList = createHearthsSystem(gameState.currentLevel);
