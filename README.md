@@ -33,4 +33,5 @@ Open `html/index.html` using a local development server (e.g., VS Code Live Serv
 - [x] **Phase 9:** Symmetry Shard Bellows mechanism with selectable bellows, conduits, and rose-window nodes
 - [x] **Phase 10:** Bellows compression & release mechanic (Spacebar/Mouse) with visible airflow particle effects
 - [x] **Phase 11:** Airflow networks & linked forge hearths with animated paths and connection indicators
-- [ ] **Phase 12–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish
+- [x] **Phase 12:** Individual hearth temperature management, target ranges, and overheat/cooling warnings
+- [ ] **Phase 13–25:** Incremental gameplay, rendering, audio, horror mechanics, and polish

@@ -1,24 +1,25 @@
 /**
  * KALEIDO BELLOWS
- * Phase 11: Airflow Networks & Linked Forge Hearths
+ * Phase 12: Forge Temperature Management & Overheat/Cooling Warnings
  */
 
 export function createHearthsSystem() {
-    // 4 Forge Hearths positioned in the cathedral corners, linked to specific bellows IDs
     const specs = [
-        { id: 0, x: 220, y: 210, linkedBellows: [0, 3], color: "#ff9e3d" }, // North-West: North & West bellows
-        { id: 1, x: 580, y: 210, linkedBellows: [0, 1], color: "#e62e50" }, // North-East: North & East bellows
-        { id: 2, x: 580, y: 410, linkedBellows: [1, 2], color: "#a855f7" }, // South-East: East & South bellows
-        { id: 3, x: 220, y: 410, linkedBellows: [2, 3], color: "#38bdf8" }, // South-West: South & West bellows
+        { id: 0, x: 220, y: 210, linkedBellows: [0, 3], color: "#ff9e3d", targetMin: 240, targetMax: 380 },
+        { id: 1, x: 580, y: 210, linkedBellows: [0, 1], color: "#e62e50", targetMin: 260, targetMax: 400 },
+        { id: 2, x: 580, y: 410, linkedBellows: [1, 2], color: "#a855f7", targetMin: 250, targetMax: 390 },
+        { id: 3, x: 220, y: 410, linkedBellows: [2, 3], color: "#38bdf8", targetMin: 230, targetMax: 370 },
     ];
 
     return specs.map((h) => ({
         ...h,
         radius: 22,
-        heat: 0,        // 0..1
-        lit: false,
+        temp: 180,          // Current temperature (°C)
+        maxTemp: 550,
+        coolRate: 9,        // °C per second natural cooling
+        status: "COOLING",  // "COOLING" | "OPTIMAL" | "OVERHEAT"
         pulseAnim: 0,
-        airflowPackets: [], // traveling airflow packets from bellows -> hearth
+        airflowPackets: [],
     }));
 }
 
@@ -35,6 +36,7 @@ export function triggerHearthAirflow(hearths, bellows) {
                 t: 0,
                 speed: 1.6,
                 color: bellows.color,
+                heatBoost: 75 + Math.round(bellows.charge * 35),
             });
         }
     }
@@ -47,29 +49,43 @@ export function updateHearths(hearths, dt) {
             h.pulseAnim = Math.max(0, h.pulseAnim - dt * 2.5);
         }
 
+        // Natural cooling
+        h.temp = Math.max(20, h.temp - h.coolRate * dt);
+
+        // Process arriving airflow packets
         for (let i = h.airflowPackets.length - 1; i >= 0; i--) {
             const p = h.airflowPackets[i];
             p.t += p.speed * dt;
             if (p.t >= 1) {
                 h.airflowPackets.splice(i, 1);
-                h.heat = Math.min(1, h.heat + 0.5);
-                h.lit = h.heat >= 1;
+                h.temp = Math.min(h.maxTemp, h.temp + p.heatBoost);
                 h.pulseAnim = 1;
             }
+        }
+
+        // Evaluate temperature status
+        if (h.temp < h.targetMin) {
+            h.status = "COOLING";
+        } else if (h.temp > h.targetMax) {
+            h.status = "OVERHEAT";
+        } else {
+            h.status = "OPTIMAL";
         }
     }
 }
 
-export function areAllHearthsLit(hearths) {
-    return hearths.every((h) => h.lit);
+export function areAllHearthsInRange(hearths) {
+    return hearths.every((h) => h.status === "OPTIMAL");
 }
 
 export function renderHearths(ctx, hearths, bellowsList, time) {
     const selectedBellows = bellowsList.find((b) => b.selected);
+    const warnPulse = 0.5 + 0.5 * Math.sin(time * 8);
 
-    // 1. Draw animated airflow connection paths from selected bellows to its linked hearths
     for (const h of hearths) {
         const isLinkedToSelected = selectedBellows && h.linkedBellows.includes(selectedBellows.id);
+
+        // 1. Animated airflow connection path
         if (isLinkedToSelected) {
             ctx.save();
             ctx.strokeStyle = selectedBellows.color;
@@ -84,7 +100,7 @@ export function renderHearths(ctx, hearths, bellowsList, time) {
             ctx.restore();
         }
 
-        // 2. Draw traveling airflow packets
+        // 2. Traveling airflow packets
         for (const p of h.airflowPackets) {
             const px = p.fromX + (h.x - p.fromX) * p.t;
             const py = p.fromY + (h.y - p.fromY) * p.t;
@@ -98,15 +114,18 @@ export function renderHearths(ctx, hearths, bellowsList, time) {
             ctx.restore();
         }
 
-        // 3. Draw hearth connection & lit indicator ring
+        // 3. Temperature status ring & warning highlight
         ctx.save();
-        if (h.lit || h.heat > 0) {
-            ctx.strokeStyle = h.lit ? "#ff9e3d" : h.color;
-            ctx.lineWidth = h.lit ? 3.5 : 2;
-            ctx.beginPath();
-            ctx.arc(h.x, h.y, h.radius + 5 + h.pulseAnim * 6, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * h.heat);
-            ctx.stroke();
-        }
+        let ringColor = "#22c55e"; // OPTIMAL
+        if (h.status === "COOLING") ringColor = `rgba(56, 189, 248, ${0.45 + warnPulse * 0.45})`;
+        if (h.status === "OVERHEAT") ringColor = `rgba(230, 46, 80, ${0.55 + warnPulse * 0.45})`;
+
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = h.status === "OPTIMAL" ? 3 : 3.5;
+        const fillRatio = Math.min(1, h.temp / h.maxTemp);
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.radius + 5 + h.pulseAnim * 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * fillRatio);
+        ctx.stroke();
 
         if (isLinkedToSelected) {
             ctx.strokeStyle = selectedBellows.color;
@@ -115,6 +134,23 @@ export function renderHearths(ctx, hearths, bellowsList, time) {
             ctx.arc(h.x, h.y, h.radius + 10, 0, Math.PI * 2);
             ctx.stroke();
         }
+
+        // 4. Live temperature & target range readout
+        ctx.textAlign = "center";
+        ctx.font = "bold 11px 'Courier New', monospace";
+        ctx.fillStyle = h.status === "OVERHEAT" ? "#ff4d6d" : h.status === "COOLING" ? "#7dd3fc" : "#86efac";
+        ctx.fillText(`${Math.round(h.temp)}°C`, h.x, h.y - 30);
+
+        ctx.font = "10px 'Courier New', monospace";
+        ctx.fillStyle = "#b39ec4";
+        ctx.fillText(`${h.targetMin}-${h.targetMax}`, h.x, h.y + 38);
+
+        if (h.status !== "OPTIMAL") {
+            ctx.font = "bold 9px 'Courier New', monospace";
+            ctx.fillStyle = h.status === "OVERHEAT" ? "#ff4d6d" : "#38bdf8";
+            ctx.fillText(h.status === "OVERHEAT" ? "! OVERHEAT !" : "! COOLING !", h.x, h.y - 42);
+        }
+
         ctx.restore();
     }
 }
